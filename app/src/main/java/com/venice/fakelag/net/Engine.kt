@@ -174,7 +174,7 @@ class Engine(private val service: VpnService, tun: ParcelFileDescriptor) {
         val len = p.size - hl - 8
         if (len < 0) return
         if (up) {
-            val sock = udpFlows.getOrPut(key) { newUdp(key) } ?: return
+            val sock = udpFlows[key] ?: newUdp(key)?.also { udpFlows[key] = it } ?: return
             val payload = ByteArray(len)
             System.arraycopy(p, hl + 8, payload, 0, len)
             gate(p, true, game(true, key))

@@ -19,6 +19,7 @@ class LagVpnService : VpnService() {
 
     companion object {
         const val CH = "fl"
+        const val ACTION_STOP = "com.venice.fakelag.STOP"
         @Volatile var instance: LagVpnService? = null
         @Volatile var active = false
     }

@@ -86,7 +86,7 @@ object Ip {
         t[10] = (ack ushr 8).toByte(); t[11] = ack.toByte()
         t[12] = 0x50
         t[13] = flags.toByte()
-        t[14] = 0xFF; t[15] = 0xFF        // ventana completa
+        t[14] = 0xFF.toByte(); t[15] = 0xFF.toByte()        // ventana completa
         System.arraycopy(payload, 0, t, 20, len)
         val ck = l4(srcIp, dstIp, TCP, t)
         t[16] = (ck ushr 8).toByte(); t[17] = ck.toByte()
