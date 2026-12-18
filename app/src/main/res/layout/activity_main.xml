@@ -1,86 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101010">
-
+    android:background="#09060D">
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/carlos_fake_lag"
+        android:alpha="0.28"
+        android:contentDescription="@null"
         android:scaleType="centerCrop"
-        android:alpha="0.32"
-        android:contentDescription="Fondo Carlos Fake Lag" />
-
+        android:src="@drawable/source_bg" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3090610" />
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
-
         <LinearLayout
-            android:orientation="vertical"
-            android:padding="20dp"
-            android:background="#CC101010"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:contentDescription="Carlos Fake Lag"
+                android:scaleType="centerInside"
+                android:src="@drawable/source_logo" />
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="14dp"
+                android:letterSpacing="0.12"
+                android:text="FAKE LAG • KING MODE"
+                android:textColor="#FFD54F"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="CARLOS FAKE LAG"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:paddingBottom="14dp" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/toggle"
-                android:text="Túnel activo"
-                android:textColor="#FFFFFF"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="#D91A1420"
+                app:cardCornerRadius="18dp"
+                app:strokeColor="#80FF1744"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CONTROL PRINCIPAL"
+                        android:textColor="#FFFF5252"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/toggle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Túnel activo"
+                        android:textColor="#FFFFFFFF" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/overlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Botón flotante"
+                        android:textColor="#FFFFFFFF" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                android:id="@+id/overlay"
-                android:text="Logo flotante activo"
-                android:textColor="#FFFFFF"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <TextView
-                android:id="@+id/durTxt"
-                android:layout_marginTop="16dp"
-                android:text="Duración"
-                android:textColor="#FFFFFF"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <SeekBar android:id="@+id/dur" android:layout_width="match_parent" android:layout_height="wrap_content" />
-
-            <TextView android:text="Delay (modo choke)" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            <SeekBar android:id="@+id/delay" android:layout_width="match_parent" android:layout_height="wrap_content" />
-
-            <TextView android:text="Pérdida % (modo choke)" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            <SeekBar android:id="@+id/loss" android:layout_width="match_parent" android:layout_height="wrap_content" />
-
-            <RadioGroup
-                android:id="@+id/dir"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <RadioButton android:id="@+id/up" android:text="Subida" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                <RadioButton android:id="@+id/down" android:text="Bajada" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                <RadioButton android:id="@+id/both" android:text="Ambas" android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            </RadioGroup>
-
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="#D91A1420"
+                app:cardCornerRadius="18dp"
+                app:strokeColor="#80AB47BC"
+                app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PARÁMETROS DE RED"
+                        android:textColor="#FFE040FB"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/durTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Duración"
+                        android:textColor="#FFFFFFFF" />
+                    <SeekBar
+                        android:id="@+id/dur"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progressTint="#FFE040FB"
+                        android:thumbTint="#FFFFFFFF" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Delay (modo choke)"
+                        android:textColor="#FFFFFFFF" />
+                    <SeekBar
+                        android:id="@+id/delay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progressTint="#FFE040FB"
+                        android:thumbTint="#FFFFFFFF" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pérdida % (modo choke)"
+                        android:textColor="#FFFFFFFF" />
+                    <SeekBar
+                        android:id="@+id/loss"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progressTint="#FFE040FB"
+                        android:thumbTint="#FFFFFFFF" />
+                    <RadioGroup
+                        android:id="@+id/dir"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <RadioButton
+                            android:id="@+id/up"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Subida"
+                            android:textColor="#FFFFFFFF" />
+                        <RadioButton
+                            android:id="@+id/down"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bajada"
+                            android:textColor="#FFFFFFFF" />
+                        <RadioButton
+                            android:id="@+id/both"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ambas"
+                            android:textColor="#FFFFFFFF" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/test"
-                android:text="Probar disparo"
-                android:layout_marginTop="20dp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
+                android:layout_height="58dp"
+                android:layout_marginBottom="18dp"
+                android:text="PROBAR DISPARO"
+                android:textStyle="bold"
+                app:backgroundTint="#FFD50000"
+                app:cornerRadius="18dp" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>
