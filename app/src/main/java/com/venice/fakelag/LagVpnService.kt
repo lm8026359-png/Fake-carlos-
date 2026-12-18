@@ -55,7 +55,6 @@ class LagVpnService : VpnService() {
         engine = e
         active = true
         foreground()
-        OverlayService.start(this)
     }
 
     fun applySettings() {

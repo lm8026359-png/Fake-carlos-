@@ -26,6 +26,7 @@ class OverlayService : Service() {
 
     companion object {
         private const val CH = "flo"
+        @Volatile var running = false
         fun start(c: Context) = c.startForegroundService(Intent(c, OverlayService::class.java))
         fun stop(c: Context) = c.stopService(Intent(c, OverlayService::class.java))
     }
@@ -34,6 +35,7 @@ class OverlayService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        running = true
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CH, "Overlay", NotificationManager.IMPORTANCE_MIN))
         startForeground(2, Notification.Builder(this, CH)
@@ -166,6 +168,7 @@ class OverlayService : Service() {
         panel?.let { runCatching { wm.removeView(it) } }
         logo = null
         panel = null
+        running = false
         super.onDestroy()
     }
 }

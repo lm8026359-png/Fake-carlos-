@@ -76,7 +76,12 @@ class MainActivity : AppCompatActivity() {
         overlay.isChecked = Settings.canDrawOverlays(this)
         overlay.setOnCheckedChangeListener { _, on ->
             if (on && !Settings.canDrawOverlays(this)) {
+                overlay.isChecked = false
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+            } else if (on) {
+                OverlayService.start(this)
+            } else {
+                OverlayService.stop(this)
             }
         }
 
@@ -98,5 +103,6 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         toggle.isChecked = LagVpnService.active
+        overlay.isChecked = OverlayService.running && Settings.canDrawOverlays(this)
     }
 }
