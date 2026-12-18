@@ -12,6 +12,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -19,7 +20,7 @@ import android.widget.Toast
 class OverlayService : Service() {
 
     private lateinit var wm: WindowManager
-    private var logo: TextView? = null
+    private var logo: ImageView? = null
     private var panel: LinearLayout? = null
     private var panelLp: WindowManager.LayoutParams? = null
     private var status: TextView? = null
@@ -63,13 +64,11 @@ class OverlayService : Service() {
             y = 320
         }
 
-        val tv = TextView(this).apply {
-            text = "LAG\n☰"
-            setTextColor(Color.WHITE)
+        val tv = ImageView(this).apply {
+            setImageResource(R.drawable.carlos_fake_lag)
+            scaleType = ImageView.ScaleType.CENTER_CROP
             setBackgroundColor(Color.parseColor("#CC111111"))
-            gravity = Gravity.CENTER
-            textSize = 15f
-            setPadding(8, 8, 8, 8)
+            setPadding(4, 4, 4, 4)
         }
 
         var dx = 0
