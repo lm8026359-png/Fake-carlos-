@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/toggle"
+            android:text="Túnel activo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/overlay"
+            android:text="Botón flotante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/durTxt"
+            android:layout_marginTop="16dp"
+            android:text="Duración"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <SeekBar android:id="@+id/dur" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:text="Delay (modo choke)" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <SeekBar android:id="@+id/delay" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:text="Pérdida % (modo choke)" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <SeekBar android:id="@+id/loss" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <RadioGroup
+            android:id="@+id/dir"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/up" android:text="Subida" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RadioButton android:id="@+id/down" android:text="Bajada" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <RadioButton android:id="@+id/both" android:text="Ambas" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </RadioGroup>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/test"
+            android:text="Probar disparo"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+</ScrollView>
